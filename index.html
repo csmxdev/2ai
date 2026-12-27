@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>CSM AI Messenger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a14;--glass:rgba(255,255,255,.06);--ink:#f4f2ff;--muted:#a29dbd;--line:rgba(255,255,255,.1);--grad:linear-gradient(135deg,#7c5cff,#c056e8 55%,#ff6ea8);--sheet:#16142a}
+:root[data-theme=light]{--bg:#f7f5ff;--glass:rgba(255,255,255,.72);--ink:#1a1630;--muted:#77728f;--line:rgba(40,25,90,.1);--sheet:#fff}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100dvh;display:flex;flex-direction:column;max-width:720px;margin:auto;overflow:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:380px;height:380px;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 14s ease-in-out infinite alternate}
+body::before{background:#7c5cff;top:-120px;left:-120px}
+body::after{background:#ff6ea8;bottom:-140px;right:-130px;animation-delay:-7s}
+@keyframes float{to{transform:translate(60px,50px) scale(1.15)}}
+header{display:flex;align-items:center;gap:12px;margin:10px 10px 0;padding:10px 12px;background:var(--glass);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.av{width:46px;height:46px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:22px;position:relative;box-shadow:0 6px 20px rgba(150,80,240,.5)}
+header .av::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#2ee59d;border:2px solid var(--sheet)}
+header div.t{flex:1;line-height:1.3}header b{font-weight:800;font-size:17px}small{color:var(--muted);font-size:12px}
+button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:14px;background:var(--grad);color:#fff;padding:11px 20px;transition:transform .15s}
+button:active{transform:scale(.93)}button:disabled{opacity:.5}
+.icon{background:var(--glass);border:1px solid var(--line);color:var(--ink);width:40px;height:40px;padding:0;border-radius:50%;font-size:17px}
+#log{flex:1;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
+.m{max-width:80%;padding:11px 16px;border-radius:22px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;animation:pop .3s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.94)}}
+.user{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:7px;box-shadow:0 8px 24px rgba(160,80,230,.3)}
+.assistant{align-self:flex-start;background:var(--glass);border:1px solid var(--line);border-bottom-left-radius:7px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.note{align-self:center;color:var(--muted);font-size:13px;text-align:center}
+.hero{margin:auto;text-align:center;display:grid;gap:10px;justify-items:center;animation:pop .5s}
+.hero .av{width:86px;height:86px;font-size:40px}
+.hero h2{font-size:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+.chips button{background:var(--glass);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:14px;padding:9px 15px;border-radius:30px}
+.typing{display:flex;gap:5px;padding:17px 18px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{30%{transform:translateY(-6px);opacity:.5}}
+form#send{display:flex;gap:8px;align-items:flex-end;margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:7px;background:var(--glass);border:1px solid var(--line);border-radius:30px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#text{border:0;background:none;resize:none;max-height:130px;outline:0}
+#go{width:46px;height:46px;flex:none;border-radius:50%;padding:0;font-size:18px}
+input,textarea{font:inherit;width:100%;padding:11px 15px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid #9b6bf2;outline-offset:-1px}
+dialog{width:min(440px,92vw);margin:auto;border:1px solid var(--line);border-radius:28px;padding:24px;background:var(--sheet);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+dialog[open]{animation:pop .3s}
+dialog::backdrop{background:rgba(5,4,12,.6);backdrop-filter:blur(8px)}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+.check{display:flex;gap:8px;align-items:center}.check input{width:auto;accent-color:#9b6bf2}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="av">✦</div>
+  <div class="t"><b>CSM AI</b><br><small id="state">AI chat</small></div>
+  <button class="icon" id="theme" aria-label="Theme">🌓</button>
+  <button class="icon" id="clear" aria-label="Chat মুছুন">🗑️</button>
+  <button class="icon" id="gear" aria-label="Settings">⚙️</button>
+</header>
+<div id="log"></div>
+<form id="send">
+  <textarea id="text" rows="1" placeholder="Message লিখুন…" maxlength="4000" aria-label="Message"></textarea>
+  <button id="go">➤</button>
+</form>
+
+<dialog id="settings">
+  <form method="dialog" id="cfg">
+    <b>Settings</b>
+    <label for="url">Worker URL</label>
+    <input id="url" type="url" placeholder="https://xxx.workers.dev" required>
+    <label for="pass">Access password</label>
+    <input id="pass" type="password" required>
+    <label class="check"><input type="checkbox" id="remember"> এই device-এ password মনে রাখো</label>
+    <label for="ins">Custom instructions</label>
+    <textarea id="ins" rows="5" maxlength="1000" placeholder="যেমন: সহজ বাংলায় বন্ধুর মতো কথা বলো"></textarea>
+    <div class="row">
+      <button type="button" class="ghost" id="cancel">বাতিল</button>
+      <button>Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const store = {
+  get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
+  set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} }
+};
+const cfg = { url: store.get("url"), pass: store.get("pass"), ins: store.get("ins") };
+let history = [];
+try { history = JSON.parse(store.get("chat") || "[]"); } catch (e) {}
+let token = "", busy = false, generation = 0;
+
+function bubble(role, text) {
+  const el = document.createElement("div");
+  el.className = "m " + role;
+  el.textContent = text;
+  $("log").append(el);
+  $("log").scrollTop = $("log").scrollHeight;
+  return el;
+}
+function hero() {
+  const box = document.createElement("div");
+  box.className = "hero";
+  box.innerHTML = '<div class="av">✦</div><h2>হ্যালো! কী খবর?</h2><small>যেকোনো কিছু লিখে কথা শুরু করুন</small><div class="chips"></div>';
+  ["কেমন আছো? 👋", "একটা মজার কথা বলো 😄", "আজ মনটা ভালো না"].forEach(label => {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.textContent = label;
+    chip.onclick = () => { $("text").value = label; $("send").requestSubmit(); };
+    box.querySelector(".chips").append(chip);
+  });
+  $("log").append(box);
+}
+function render() {
+  $("log").textContent = "";
+  if (!history.length) hero();
+  history.forEach(m => bubble(m.r, m.t));
+}
+const save = () => store.set("chat", JSON.stringify(history.slice(-200)));
+
+async function post(body) {
+  const res = await fetch(cfg.url, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(60000)
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.error) {
+    const error = new Error(data.error || "HTTP " + res.status);
+    error.status = res.status;
+    throw error;
+  }
+  return data;
+}
+
+async function ask(said, past, retry = true) {
+  if (!token) token = (await post({ type: "login", password: cfg.pass })).sessionToken;
+  try {
+    return (await post({ type: "cat", source: "web", sessionToken: token, said, history: past, instructions: cfg.ins })).reply;
+  } catch (e) {
+    if (e.status === 401 && retry) { token = ""; return ask(said, past, false); }
+    throw e;
+  }
+}
+
+$("send").onsubmit = async event => {
+  event.preventDefault();
+  const said = $("text").value.trim();
+  if (!said || busy) return;
+  if (!cfg.url || !cfg.pass) return openSettings();
+  busy = true; $("go").disabled = true;
+  const mine = generation;
+  const past = history.slice(-14);
+  if (!history.length) $("log").textContent = "";
+  history.push({ r: "user", t: said }); save();
+  bubble("user", said);
+  $("text").value = "";
+  $("state").textContent = "লিখছে…";
+  grow();
+  const dots = bubble("assistant typing", "");
+  dots.innerHTML = "<i></i><i></i><i></i>";
+  try {
+    const reply = await ask(said, past);
+    if (!reply) throw new Error("খালি উত্তর এসেছে");
+    if (mine === generation) {
+      history.push({ r: "assistant", t: reply }); save();
+      bubble("assistant", reply);
+    }
+  } catch (e) {
+    if (mine === generation) {
+      history.pop(); save();
+      bubble("note", "পাঠানো যায়নি: " + e.message);
+      $("text").value = said;
+    }
+  }
+  dots.remove(); grow();
+  busy = false; $("go").disabled = false;
+  $("state").textContent = "AI chat";
+};
+
+function openSettings() {
+  $("url").value = cfg.url;
+  $("pass").value = cfg.pass;
+  $("ins").value = cfg.ins;
+  $("remember").checked = !!store.get("pass");
+  $("settings").showModal();
+}
+$("gear").onclick = openSettings;
+$("cancel").onclick = () => $("settings").close();
+$("cfg").onsubmit = event => {
+  const url = $("url").value.trim().replace(/\/+$/, "");
+  if (!url.startsWith("https://")) { event.preventDefault(); alert("https:// দিয়ে শুরু হওয়া URL দিন"); return; }
+  cfg.url = url; cfg.pass = $("pass").value; cfg.ins = $("ins").value.trim(); token = "";
+  store.set("url", cfg.url); store.set("ins", cfg.ins);
+  store.set("pass", $("remember").checked ? cfg.pass : "");
+};
+$("clear").onclick = () => {
+  if (!confirm("পুরো chat মুছবেন?")) return;
+  generation++; history = []; save(); render();
+};
+
+function grow() {
+  $("text").style.height = "auto";
+  $("text").style.height = $("text").scrollHeight + "px";
+}
+$("text").oninput = grow;
+$("text").onkeydown = e => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(pointer:fine)").matches) {
+    e.preventDefault(); $("send").requestSubmit();
+  }
+};
+const root = document.documentElement;
+root.dataset.theme = store.get("theme") || "dark";
+$("theme").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  store.set("theme", root.dataset.theme);
+};
+
+render();
+grow();
+if (!cfg.url || !cfg.pass) openSettings();
+</script>
+</body>
+</html>
