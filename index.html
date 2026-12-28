@@ -92,6 +92,9 @@ h3{margin:18px 0 4px;font-size:15px}
 #actions button{display:block;width:100%;margin-top:8px}
 #signinBox,#gate{display:grid;gap:12px;justify-items:center;width:100%;max-width:380px}
 .token{font:12px ui-monospace,monospace;word-break:break-all}
+#neuronChip{cursor:pointer}
+.meter{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;background:var(--grad)}
 </style>
 </head>
 <body>
@@ -117,7 +120,7 @@ h3{margin:18px 0 4px;font-size:15px}
 <div id="app" hidden>
   <header>
     <button class="icon" id="menu" aria-label="Chats">☰</button>
-    <div class="t"><b>Mahi AI</b><br><small id="state"></small><div id="bar" role="progressbar" aria-label="Credits"><i></i></div></div>
+    <div class="t"><b>Mahi AI</b><br><small id="state"></small> <small id="neuronChip" hidden></small><div id="bar" role="progressbar" aria-label="Credits"><i></i></div></div>
     <button class="icon" id="adminBtn" aria-label="Admin" hidden>👑</button>
     <button class="icon" id="theme" aria-label="Theme">🌓</button>
     <button class="icon" id="gear" aria-label="Settings">⚙️</button>
@@ -178,6 +181,9 @@ h3{margin:18px 0 4px;font-size:15px}
   <input id="wpass" type="password">
   <div class="row"><button id="saveWorker">Worker save</button></div>
   <label class="check"><input type="checkbox" id="grant"> নতুন user-কে ১০০ credit দাও</label>
+  <h3>⚡ Neurons (আজ)</h3>
+  <div id="neuronBox">লোড হচ্ছে…</div>
+  <div class="row"><button type="button" class="ghost small" id="neuronRefresh">↻ Refresh</button></div>
   <h3>Invite tokens</h3>
   <div class="row"><button type="button" class="ghost" id="copyTokens">📋 সব unused copy</button><button type="button" id="makeTokens">+ ১০টা token</button></div>
   <div id="tokens"></div>
@@ -289,6 +295,9 @@ onAuthStateChanged(auth, async current => {
 });
 
 function openApp() {
+  $("neuronChip").hidden = true;
+  $("neuronBox").textContent = "লোড হচ্ছে…";
+  setTimeout(loadNeurons, 500);
   $("login").hidden = true;
   $("app").hidden = false;
     $("adminBtn").hidden = !isAdmin();
@@ -513,6 +522,7 @@ $("send").onsubmit = async event => {
     const used = Math.ceil((inputChars + length(reply)) / 4);
     pending = null;
     await commit(owner, id, said, reply, used, sentAt);
+    loadNeurons();
   } catch (error) {
     if (user === owner) {
       if (isNew && chatId === id) chatId = "";
@@ -597,7 +607,7 @@ async function loadAdmin() {
     data.email + " · " + (data.action || data.creditsUsed + " credits"))));
 }
 
-$("adminBtn").onclick = () => { $("admin").showModal(); loadAdmin().catch(fail); loadTokens().catch(fail); };
+$("adminBtn").onclick = () => { $("admin").showModal(); loadAdmin().catch(fail); loadTokens().catch(fail); loadNeurons(); };
 $("saveWorker").onclick = async () => {
   const url = $("wurl").value.trim().replace(/\/+$/, "");
   if (!url.startsWith("https://")) return alert("https:// দিয়ে URL দিন");
@@ -651,6 +661,49 @@ $("copyTokens").onclick = async () => {
   try { await navigator.clipboard.writeText(unused.join("\n")); alert(unused.length + "টা token copy হয়েছে।"); }
   catch (error) { fail(error); }
 };
+
+/* ---------- live neurons (admin) ---------- */
+async function fetchNeurons(retry = true) {
+  const worker = (await getDoc(doc(db, "webSettings", "worker"))).data();
+  if (!worker?.url || !worker?.password) throw new Error("আগে Worker save করুন।");
+  if (!token) token = (await post(worker.url, { type: "login", password: worker.password })).sessionToken;
+  try {
+    return await post(worker.url, { type: "usage", sessionToken: token });
+  } catch (error) {
+    if (error.status === 401 && retry) { token = ""; return fetchNeurons(false); }
+    throw error;
+  }
+}
+let loadingNeurons = false;
+async function loadNeurons() {
+  if (!user || !isAdmin() || $("app").hidden || loadingNeurons) return;
+  loadingNeurons = true;
+  const box = $("neuronBox");
+  try {
+    const data = await fetchNeurons();
+    const used = Math.round(data.neurons);
+    const percent = Math.min(100, data.neurons / data.limit * 100);
+    $("neuronChip").hidden = false;
+    $("neuronChip").textContent = "· ⚡" + used.toLocaleString("en-US");
+    const meter = make("div", "meter");
+    const fill = make("i");
+    fill.style.width = percent + "%";
+    meter.append(fill);
+    box.textContent = "";
+    box.append(
+      make("b", "", `${used.toLocaleString("en-US")} / ${data.limit.toLocaleString("en-US")} (${percent.toFixed(1)}%)`),
+      meter,
+      make("small", "", `বাকি ${Math.max(0, data.limit - used).toLocaleString("en-US")} · ${data.requests} request · সকাল ৬টায় reset`));
+    data.models.forEach(row => box.append(make("div", "token",
+      `${row.model.split("/").pop()}: ${Math.round(row.neurons)}`)));
+  } catch (error) {
+    box.textContent = error.message;
+  }
+  loadingNeurons = false;
+}
+$("neuronRefresh").onclick = loadNeurons;
+$("neuronChip").onclick = () => $("adminBtn").click();
+setInterval(() => { if (!document.hidden) loadNeurons(); }, 30000);
 
 /* ---------- UI ---------- */
 const THEMES = [
