@@ -106,7 +106,7 @@
         }
 
         const data = await response.json();
-return data.result?.response || data.response || "RAW: " + JSON.stringify(data);
+return data.choices?.[0]?.message?.content || data.result?.response || "দুঃখিত, কোনো উত্তর পাওয়া যায়নি।";
       } catch (error) {
         console.error("Error:", error);
         return "সার্ভারের সাথে সংযোগ করতে সমস্যা হচ্ছে। আপনার Worker URL এবং CORS সেটিংস চেক করুন।";
