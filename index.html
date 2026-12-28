@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
-<title>CSM AI Messenger</title>
+<title>Mahi AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0a14;--glass:rgba(255,255,255,.06);--ink:#f4f2ff;--muted:#a29dbd;--line:rgba(255,255,255,.1);--grad:linear-gradient(135deg,#7c5cff,#c056e8 55%,#ff6ea8);--sheet:#16142a}
 :root[data-theme=light]{--bg:#f7f5ff;--glass:rgba(255,255,255,.72);--ink:#1a1630;--muted:#77728f;--line:rgba(40,25,90,.1);--sheet:#fff}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100dvh;display:flex;flex-direction:column;max-width:720px;margin:auto;overflow:hidden}
+body{font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100dvh;position:fixed;top:0;left:0;right:0;display:flex;flex-direction:column;max-width:720px;margin:auto;overflow:hidden}
 body::before,body::after{content:"";position:fixed;z-index:-1;width:380px;height:380px;border-radius:50%;filter:blur(90px);opacity:.35;animation:float 14s ease-in-out infinite alternate}
 body::before{background:#7c5cff;top:-120px;left:-120px}
 body::after{background:#ff6ea8;bottom:-140px;right:-130px;animation-delay:-7s}
@@ -22,7 +22,7 @@ header div.t{flex:1;line-height:1.3}header b{font-weight:800;font-size:17px}smal
 button{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:14px;background:var(--grad);color:#fff;padding:11px 20px;transition:transform .15s}
 button:active{transform:scale(.93)}button:disabled{opacity:.5}
 .icon{background:var(--glass);border:1px solid var(--line);color:var(--ink);width:40px;height:40px;padding:0;border-radius:50%;font-size:17px}
-#log{flex:1;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
+#log{flex:1;min-height:0;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
 .m{max-width:80%;padding:11px 16px;border-radius:22px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;animation:pop .3s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.94)}}
 .user{align-self:flex-end;background:var(--grad);color:#fff;border-bottom-right-radius:7px;box-shadow:0 8px 24px rgba(160,80,230,.3)}
@@ -49,181 +49,662 @@ label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
 .check{display:flex;gap:8px;align-items:center}.check input{width:auto;accent-color:#9b6bf2}
 .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 .ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.tools{align-self:flex-start;display:flex;gap:6px;margin:-2px 0 4px 4px;flex:none}
+.tools button,.presets button{background:var(--glass);border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:500;padding:5px 11px;border-radius:20px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#mic{width:46px;height:46px;flex:none;padding:0;border-radius:50%;background:none;color:var(--ink);font-size:19px}
+#mic.on{background:var(--grad)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+
+[hidden]{display:none!important}
+#login,#app{flex:1;min-height:0;display:flex;flex-direction:column}
+#login{align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.item{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item div{flex:1;min-width:0;overflow-wrap:anywhere}
+.small{font-size:12px;padding:7px 12px}
+dialog{max-height:86dvh;overflow-y:auto}
+h3{margin:18px 0 4px;font-size:15px}
+.copy{align-self:flex-start}
+
+[hidden]{display:none!important}
+#login,#app{flex:1;min-height:0;display:flex;flex-direction:column}
+#login{align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.item{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item div{flex:1;min-width:0;overflow-wrap:anywhere}
+.small{font-size:12px;padding:7px 12px}
+dialog{max-height:86dvh;overflow-y:auto}
+h3{margin:18px 0 4px;font-size:15px}
+.copy{align-self:flex-start}
+.by{margin:8px 0 12px;color:var(--muted)}
+.link{display:block;color:var(--ink);text-decoration:none;padding:11px 14px;margin-top:8px;border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere}
+.m{position:relative}
+.meta{display:block;color:inherit;font-size:10px;opacity:.65;text-align:right;margin-top:2px;line-height:1.2}
+.day{align-self:center;font-size:11px;color:var(--muted);background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:2px 10px;margin:6px 0}
+@media(pointer:coarse){.m{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}}
+#bar{height:3px;margin:4px 0 0;background:var(--line);border-radius:3px;overflow:hidden;max-width:160px}
+#bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .4s}
+#bar.low i{background:#ff5a5f}
+#app{position:relative}
+#down{position:absolute;right:18px;bottom:84px;width:40px;height:40px;padding:0;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.swatches{display:flex;gap:12px;margin-top:4px}
+.swatches button{width:36px;height:36px;padding:0;border-radius:50%;border:2px solid transparent}
+.swatches button.on{border-color:var(--ink)}
+#actions button{display:block;width:100%;margin-top:8px}
+#signinBox,#gate{display:grid;gap:12px;justify-items:center;width:100%;max-width:380px}
+.token{font:12px ui-monospace,monospace;word-break:break-all}
 </style>
 </head>
 <body>
-<header>
+<section id="login">
   <div class="av">✦</div>
-  <div class="t"><b>CSM AI</b><br><small id="state">AI chat</small></div>
-  <button class="icon" id="theme" aria-label="Theme">🌓</button>
-  <button class="icon" id="clear" aria-label="Chat মুছুন">🗑️</button>
-  <button class="icon" id="gear" aria-label="Settings">⚙️</button>
-</header>
-<div id="log"></div>
-<form id="send">
-  <textarea id="text" rows="1" placeholder="Message লিখুন…" maxlength="4000" aria-label="Message"></textarea>
-  <button id="go">➤</button>
-</form>
-
-<dialog id="settings">
-  <form method="dialog" id="cfg">
-    <b>Settings</b>
-    <label for="url">Worker URL</label>
-    <input id="url" type="url" placeholder="https://xxx.workers.dev" required>
-    <label for="pass">Access password</label>
-    <input id="pass" type="password" required>
-    <label class="check"><input type="checkbox" id="remember"> এই device-এ password মনে রাখো</label>
-    <label for="ins">Custom instructions</label>
-    <textarea id="ins" rows="5" maxlength="1000" placeholder="যেমন: সহজ বাংলায় বন্ধুর মতো কথা বলো"></textarea>
-    <div class="row">
-      <button type="button" class="ghost" id="cancel">বাতিল</button>
-      <button>Save</button>
-    </div>
+  <h2>Mahi AI</h2>
+  <div id="signinBox">
+  <label class="check"><input type="checkbox" id="agree"> আমার বয়স ১৮+, আমি Terms ও Privacy মানি</label>
+  <button id="signin" disabled>Google দিয়ে Sign in</button>
+  <small>Chat আপনার account-এ save হয়। AI reply-এর জন্য message আমাদের AI server-এ যায়। Admin credit ও ব্যবহারের হিসাব দেখতে পারেন।</small>
+  </div>
+  <form id="gate" hidden>
+    <b>Invite token দিন</b>
+    <small>Admin-এর কাছ থেকে token নিন। একটি token একবারই ব্যবহার হয়।</small>
+    <input id="tokenInput" placeholder="CSM.[TOKEN-ID:00000000]__..." autocomplete="off" required>
+    <button id="redeem">প্রবেশ করুন</button>
+    <button type="button" class="small ghost" id="other">অন্য account</button>
   </form>
+  <small id="loginError" role="alert"></small>
+  <button type="button" class="small ghost" data-about>Developed by <b>CSM Mohasin Alam</b> · যোগাযোগ</button>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <button class="icon" id="menu" aria-label="Chats">☰</button>
+    <div class="t"><b>Mahi AI</b><br><small id="state"></small><div id="bar" role="progressbar" aria-label="Credits"><i></i></div></div>
+    <button class="icon" id="adminBtn" aria-label="Admin" hidden>👑</button>
+    <button class="icon" id="theme" aria-label="Theme">🌓</button>
+    <button class="icon" id="gear" aria-label="Settings">⚙️</button>
+  </header>
+  <div id="log"></div>
+  <button type="button" id="down" aria-label="নিচে যান" hidden>↓</button>
+  <form id="send">
+    <textarea id="text" rows="1" enterkeyhint="send" placeholder="Message লিখুন…" maxlength="4000" aria-label="Message"></textarea>
+    <button id="go" aria-label="Send">➤</button>
+  </form>
+</div>
+
+<dialog id="chats">
+  <b>আমার Chats</b>
+  <div class="row"><button id="newChat">+ নতুন chat</button></div>
+  <div id="chatList"></div>
+  <div class="row"><button class="ghost" data-close>বন্ধ</button></div>
 </dialog>
 
-<script>
+<dialog id="settings">
+  <b>Settings</b>
+  <p><small id="who"></small></p>
+  <label>Color theme</label>
+  <div class="swatches" id="swatches"></div>
+  <label for="ins">Custom instructions</label>
+  <textarea id="ins" rows="5" maxlength="1000" placeholder="যেমন: সহজ বাংলায় বন্ধুর মতো কথা বলো"></textarea>
+  <div class="row"><button id="saveIns">Save</button></div>
+  <div class="row"><button type="button" class="ghost" data-about>ⓘ About ও যোগাযোগ</button></div>
+  <div class="row">
+    <button class="ghost" id="request">Credit চাই</button>
+    <button class="ghost" id="logout">Sign out</button>
+    <button class="ghost" data-close>বন্ধ</button>
+  </div>
+</dialog>
+
+<dialog id="about">
+  <b>Mahi AI</b>
+  <p class="by">Developed by <b>CSM Mohasin Alam</b></p>
+  <a class="link" href="https://mohasin.bro.bd" target="_blank" rel="noopener">🌐 mohasin.bro.bd</a>
+  <a class="link" href="mailto:admin@mohasin.bro.bd">✉️ admin@mohasin.bro.bd</a>
+  <a class="link" href="mailto:csm.mohasin@gmail.com">✉️ csm.mohasin@gmail.com</a>
+  <a class="link" href="https://wa.me/8801625891245" target="_blank" rel="noopener">💬 WhatsApp · 01625891245</a>
+  <a class="link" href="https://facebook.com/CSM.mohasin" target="_blank" rel="noopener">📘 Facebook · CSM.mohasin</a>
+  <a class="link" href="https://github.com/csmxdev" target="_blank" rel="noopener">💻 GitHub · csmxdev</a>
+  <div class="row"><button class="ghost" data-close>বন্ধ</button></div>
+</dialog>
+
+<dialog id="actions">
+  <div id="actionList"></div>
+  <div class="row"><button class="ghost" data-close>বন্ধ</button></div>
+</dialog>
+
+<dialog id="admin">
+  <b>Admin panel</b>
+  <h3>AI Worker</h3>
+  <input id="wurl" type="url" placeholder="https://xxx.workers.dev">
+  <label for="wpass">Access password</label>
+  <input id="wpass" type="password">
+  <div class="row"><button id="saveWorker">Worker save</button></div>
+  <label class="check"><input type="checkbox" id="grant"> নতুন user-কে ১০০ credit দাও</label>
+  <h3>Invite tokens</h3>
+  <div class="row"><button type="button" class="ghost" id="copyTokens">📋 সব unused copy</button><button type="button" id="makeTokens">+ ১০টা token</button></div>
+  <div id="tokens"></div>
+  <h3>Credit requests</h3><div id="requests"></div>
+  <h3>Users</h3><div id="users"></div>
+  <h3>Recent activity</h3><div id="usage"></div>
+  <div class="row"><button class="ghost" data-close>বন্ধ</button></div>
+</dialog>
+
+<script type="module">
+
+const ADMIN_EMAIL = "csm.mohasin@gmail.com";
+const GRANT = 1000;
+const START_CREDITS = 100;
+
 const $ = id => document.getElementById(id);
+const root = document.documentElement;
 const store = {
   get(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } },
-  set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 };
-const cfg = { url: store.get("url"), pass: store.get("pass"), ins: store.get("ins") };
-let history = [];
-try { history = JSON.parse(store.get("chat") || "[]"); } catch (e) {}
-let token = "", busy = false, generation = 0;
+root.dataset.theme = store.get("theme") || "dark";
 
-function bubble(role, text) {
-  const el = document.createElement("div");
-  el.className = "m " + role;
-  el.textContent = text;
-  $("log").append(el);
-  $("log").scrollTop = $("log").scrollHeight;
-  return el;
+import { firebaseConfig } from "./config.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, collection, getDoc, getDocs, setDoc, updateDoc, deleteDoc, onSnapshot,
+  query, where, orderBy, limit, runTransaction, serverTimestamp, writeBatch }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let user = null, profile = null, chats = [], chatId = "", pending = null, busy = false, token = "", stops = [];
+
+const userRef = uid => doc(db, "webUsers", uid);
+const chatRef = id => doc(db, "webUsers", user.uid, "chats", id);
+const isAdmin = () => user?.email === ADMIN_EMAIL;
+const length = text => [...text].length;
+const fail = error => alert("হয়নি: " + error.message);
+
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
 }
-function hero() {
-  const box = document.createElement("div");
-  box.className = "hero";
-  box.innerHTML = '<div class="av">✦</div><h2>হ্যালো! কী খবর?</h2><small>যেকোনো কিছু লিখে কথা শুরু করুন</small><div class="chips"></div>';
-  ["কেমন আছো? 👋", "একটা মজার কথা বলো 😄", "আজ মনটা ভালো না"].forEach(label => {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.textContent = label;
-    chip.onclick = () => { $("text").value = label; $("send").requestSubmit(); };
-    box.querySelector(".chips").append(chip);
+function button(label, action, ghost = true) {
+  const element = make("button", "small" + (ghost ? " ghost" : ""), label);
+  element.type = "button";
+  element.onclick = () => Promise.resolve(action(element)).catch(fail);
+  return element;
+}
+
+/* ---------- account ---------- */
+async function newProfile(extra) {
+  const policy = await getDoc(doc(db, "webSettings", "policy"));
+  const grant = policy.data()?.autoGrantInitialCredits !== false;
+  return {
+    uid: user.uid, email: user.email, displayName: user.displayName || "",
+    role: isAdmin() ? "admin" : "user", enabled: true, credits: grant ? START_CREDITS : 0,
+    createdAt: serverTimestamp(), updatedAt: serverTimestamp(), ...extra
+  };
+}
+
+// Existing accounts and the admin get in; everyone else needs a token first.
+async function hasProfile() {
+  if ((await getDoc(userRef(user.uid))).exists()) return true;
+  if (!isAdmin()) return false;
+  await setDoc(userRef(user.uid), await newProfile());
+  return true;
+}
+
+// Firestore rules require the account and the used token to be written together.
+async function redeem(code) {
+  if (!/^CSM\.\[TOKEN-ID:\d{8}\]__[A-Za-z0-9]{24}$/.test(code)) throw new Error("Token-এর format ঠিক নেই।");
+  const profileData = await newProfile({ token: code });
+  const tokenRef = doc(db, "webTokens", code);
+  await runTransaction(db, async transaction => {
+    const found = await transaction.get(tokenRef);
+    if (!found.exists()) throw new Error("এই token নেই।");
+    if (found.data().used) throw new Error("Token আগেই ব্যবহার হয়েছে।");
+    transaction.set(userRef(user.uid), profileData);
+    transaction.update(tokenRef, { used: true, usedBy: user.uid, usedAt: serverTimestamp() });
   });
-  $("log").append(box);
 }
+
+onAuthStateChanged(auth, async current => {
+  stops.forEach(stop => stop());
+  stops = []; user = current; profile = null; chats = []; chatId = ""; pending = null; token = "";
+  document.querySelectorAll("dialog[open]").forEach(d => d.close());
+  $("log").textContent = ""; $("text").value = "";
+  $("login").hidden = false;
+  $("app").hidden = true;
+  $("gate").hidden = true;
+  $("signinBox").hidden = !!current;
+  $("loginError").textContent = "";
+  $("tokenInput").value = "";
+  if (!current) return;
+  try {
+    if (await hasProfile()) openApp();
+    else $("gate").hidden = false;
+  } catch (error) {
+    $("signinBox").hidden = false;
+    fail(error);
+  }
+});
+
+function openApp() {
+  $("login").hidden = true;
+  $("app").hidden = false;
+    $("adminBtn").hidden = !isAdmin();
+    $("who").textContent = user.email;
+    $("ins").value = "";
+    stops.push(onSnapshot(userRef(user.uid), snap => {
+      const first = !profile;
+      profile = snap.data();
+      if (first) $("ins").value = store.get("ins:" + user.uid);
+      showState();
+    }, fail));
+    stops.push(onSnapshot(query(collection(db, "webUsers", user.uid, "chats"), orderBy("updatedAt", "desc"), limit(50)), snap => {
+      const firstLoad = !chats.length;
+      chats = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (firstLoad && !chatId && chats.length && !pending) chatId = chats[0].id;
+      render(); renderList();
+    }, fail));
+    render();
+}
+
+$("gate").onsubmit = async event => {
+  event.preventDefault();
+  $("redeem").disabled = true;
+  $("loginError").textContent = "";
+  try {
+    await redeem($("tokenInput").value.trim());
+    openApp();
+  } catch (error) {
+    $("loginError").textContent = error.code === "permission-denied"
+      ? "Token গ্রহণ হয়নি। নতুন token নিন।" : error.message;
+  }
+  $("redeem").disabled = false;
+};
+$("other").onclick = () => signOut(auth);
+
+// The bar is full at the highest balance seen since the last top up (at least 100).
+function showBar() {
+  const credits = profile?.credits || 0;
+  const key = "max:" + user?.uid;
+  let max = Number(store.get(key)) || 100;
+  if (credits > max) { max = credits; store.set(key, String(max)); }
+  $("bar").firstElementChild.style.width = Math.min(100, credits / max * 100) + "%";
+  $("bar").classList.toggle("low", credits / max < 0.2);
+}
+
+function showState() {
+  showBar();
+  $("state").textContent = !profile ? "" : profile.enabled === false ? "Account বন্ধ"
+    : (busy ? "লিখছে… · " : "") + profile.credits + " credits";
+}
+
+$("agree").onchange = () => { $("signin").disabled = !$("agree").checked; };
+$("signin").onclick = () => signInWithPopup(auth, new GoogleAuthProvider())
+  .catch(error => { $("loginError").textContent = "Sign in হয়নি: " + error.code; });
+$("logout").onclick = () => signOut(auth);
+
+/* ---------- chats ---------- */
+const current = () => chats.find(chat => chat.id === chatId);
+
 function render() {
-  $("log").textContent = "";
-  if (!history.length) hero();
-  history.forEach(m => bubble(m.r, m.t));
-}
-const save = () => store.set("chat", JSON.stringify(history.slice(-200)));
-
-async function post(body) {
-  const res = await fetch(cfg.url, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(60000)
+  const log = $("log");
+  log.textContent = "";
+  const messages = [...(current()?.messages || [])];
+  if (pending && pending.chatId === chatId) messages.push({ r: "user", t: pending.said, at: pending.at });
+  if (!messages.length) {
+    const hero = make("div", "hero");
+    hero.append(make("div", "av", "✦"), make("h2", "", "হ্যালো! কী খবর?"), make("small", "", "কিছু লিখে কথা শুরু করুন"));
+    log.append(hero);
+  }
+  let lastDay = "";
+  messages.forEach((message, index) => {
+    const day = message.at ? dayLabel(message.at) : "";
+    if (day && day !== lastDay) { log.append(make("div", "day", day)); lastDay = day; }
+    const bubble = make("div", "m " + message.r, message.t);
+    if (message.at) bubble.append(make("small", "meta",
+      new Date(message.at).toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" })));
+    holdMenu(bubble, message, index);
+    log.append(bubble);
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.error) {
-    const error = new Error(data.error || "HTTP " + res.status);
-    error.status = res.status;
+  if (pending && pending.chatId === chatId) {
+    const dots = make("div", "m assistant typing");
+    dots.append(make("i"), make("i"), make("i"));
+    log.append(dots);
+  }
+  log.scrollTop = log.scrollHeight;
+}
+
+function dayLabel(at) {
+  const date = new Date(at), today = new Date();
+  const yesterday = new Date(today); yesterday.setDate(today.getDate() - 1);
+  if (date.toDateString() === today.toDateString()) return "আজ";
+  if (date.toDateString() === yesterday.toDateString()) return "গতকাল";
+  return date.toLocaleDateString("bn-BD", { day: "numeric", month: "short", year: "numeric" });
+}
+
+// Long press on touch screens, right click on PC.
+function holdMenu(element, message, index) {
+  let timer = 0, x = 0, y = 0;
+  const cancel = () => clearTimeout(timer);
+  element.onpointerdown = e => {
+    if (e.button !== 0) return;
+    x = e.clientX; y = e.clientY;
+    cancel(); timer = setTimeout(() => openActions(message, index), 500);
+  };
+  element.onpointermove = e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 10) cancel(); };
+  element.onpointerup = element.onpointerleave = element.onpointercancel = cancel;
+  element.oncontextmenu = e => { e.preventDefault(); cancel(); openActions(message, index); };
+}
+
+function openActions(message, index) {
+  if ($("actions").open) return;
+  const list = $("actionList");
+  const id = chatId;
+  list.textContent = "";
+  const add = (label, action) => list.append(button(label, async () => { $("actions").close(); await action(); }));
+  add("📋 Copy", () => navigator.clipboard.writeText(message.t));
+  add("↩️ উদ্ধৃত করে লিখুন", () => {
+    $("text").value = "“" + message.t.slice(0, 120) + "”\n";
+    grow(); $("text").focus();
+  });
+  if (window.speechSynthesis) add("🔊 পড়ে শোনাও", () => {
+    speechSynthesis.cancel();
+    const speech = new SpeechSynthesisUtterance(message.t);
+    speech.lang = /[\u0980-\u09FF]/.test(message.t) ? "bn-BD" : "en-US";
+    speechSynthesis.speak(speech);
+  });
+  if (current()?.messages?.[index]) add("🗑️ Delete", () => runTransaction(db, async transaction => {
+    const saved = (await transaction.get(chatRef(id))).data();
+    const messages = [...(saved?.messages || [])];
+    if (messages[index]?.t !== message.t || messages[index]?.r !== message.r) return;
+    messages.splice(index, 1);
+    transaction.set(chatRef(id), { ...saved, messages });
+  }));
+  $("actions").showModal();
+}
+
+function renderList() {
+  $("chatList").textContent = "";
+  chats.forEach(chat => {
+    const row = make("div", "item");
+    const title = make("div", "", (chat.id === chatId ? "● " : "") + chat.title);
+    title.onclick = () => { chatId = chat.id; $("chats").close(); render(); };
+    row.append(title, button("🗑️", async () => {
+      if (!confirm("এই chat মুছবেন?")) return;
+      await deleteDoc(chatRef(chat.id));
+      if (chatId === chat.id) { chatId = ""; render(); }
+    }));
+    $("chatList").append(row);
+  });
+}
+$("menu").onclick = () => { renderList(); $("chats").showModal(); };
+$("newChat").onclick = () => { chatId = ""; $("chats").close(); render(); };
+
+/* ---------- AI ---------- */
+async function post(url, body) {
+  const response = await fetch(url, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify(body), signal: AbortSignal.timeout(60000)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data.error) {
+    const error = new Error(data.error || "HTTP " + response.status);
+    error.status = response.status;
     throw error;
   }
   return data;
 }
 
-async function ask(said, past, retry = true) {
-  if (!token) token = (await post({ type: "login", password: cfg.pass })).sessionToken;
+async function askWorker(said, history, retry = true) {
+  const worker = (await getDoc(doc(db, "webSettings", "worker"))).data();
+  if (!worker?.url || !worker?.password) throw new Error("Admin এখনও Worker সেট করেননি।");
+  if (!token) token = (await post(worker.url, { type: "login", password: worker.password })).sessionToken;
   try {
-    return (await post({ type: "cat", source: "web", sessionToken: token, said, history: past, instructions: cfg.ins })).reply;
-  } catch (e) {
-    if (e.status === 401 && retry) { token = ""; return ask(said, past, false); }
-    throw e;
+    const data = await post(worker.url, { type: "cat", source: "web", sessionToken: token, said, history,
+      instructions: $("ins").value.trim() });
+    if (!data.reply) throw new Error("খালি উত্তর এসেছে");
+    return data.reply;
+  } catch (error) {
+    if (error.status === 401 && retry) { token = ""; return askWorker(said, history, false); }
+    throw error;
   }
+}
+
+// Credits, usage record and chat messages are written together.
+async function commit(owner, id, said, reply, used, sentAt) {
+  const ref = userRef(owner.uid);
+  const chat = doc(db, "webUsers", owner.uid, "chats", id);
+  await runTransaction(db, async transaction => {
+    const account = (await transaction.get(ref)).data();
+    const saved = (await transaction.get(chat)).data();
+    transaction.update(ref, { credits: Math.max(0, account.credits - used), updatedAt: serverTimestamp() });
+    transaction.set(doc(collection(db, "webUsage")), {
+      userId: owner.uid, email: owner.email, inputChars: length(said), creditsUsed: used,
+      status: "success", source: "web", createdAt: serverTimestamp()
+    });
+    const messages = [...(saved?.messages || []), { r: "user", t: said, at: sentAt }, { r: "assistant", t: reply, at: Date.now() }].slice(-100);
+    transaction.set(chat, { title: saved?.title || said.slice(0, 40), messages, updatedAt: serverTimestamp() });
+  });
 }
 
 $("send").onsubmit = async event => {
   event.preventDefault();
   const said = $("text").value.trim();
-  if (!said || busy) return;
-  if (!cfg.url || !cfg.pass) return openSettings();
-  busy = true; $("go").disabled = true;
-  const mine = generation;
-  const past = history.slice(-14);
-  if (!history.length) $("log").textContent = "";
-  history.push({ r: "user", t: said }); save();
-  bubble("user", said);
-  $("text").value = "";
-  $("state").textContent = "লিখছে…";
-  grow();
-  const dots = bubble("assistant typing", "");
-  dots.innerHTML = "<i></i><i></i><i></i>";
+  if (!said || busy || !profile) return;
+  if (profile.enabled === false) return alert("এই account বন্ধ আছে।");
+  const history = (current()?.messages || []).slice(-14);
+  const inputChars = history.reduce((sum, m) => sum + length(m.t), length(said));
+  const affordable = profile.credits * 4 - inputChars;
+  if (affordable <= 0) return alert("Credit যথেষ্ট নেই। ০ হলে Settings থেকে request পাঠান।");
+
+  const owner = user;
+  const isNew = !chatId;
+  const id = chatId || doc(collection(db, "webUsers", owner.uid, "chats")).id;
+  chatId = id;
+  const sentAt = Date.now();
+  pending = { chatId: id, said, at: sentAt };
+  busy = true; $("go").disabled = true; $("text").value = ""; grow(); showState(); render();
   try {
-    const reply = await ask(said, past);
-    if (!reply) throw new Error("খালি উত্তর এসেছে");
-    if (mine === generation) {
-      history.push({ r: "assistant", t: reply }); save();
-      bubble("assistant", reply);
-    }
-  } catch (e) {
-    if (mine === generation) {
-      history.pop(); save();
-      bubble("note", "পাঠানো যায়নি: " + e.message);
+    let reply = await askWorker(said, history);
+    if (user !== owner) return;
+    reply = [...reply].slice(0, affordable).join("");
+    const used = Math.ceil((inputChars + length(reply)) / 4);
+    pending = null;
+    await commit(owner, id, said, reply, used, sentAt);
+  } catch (error) {
+    if (user === owner) {
+      if (isNew && chatId === id) chatId = "";
       $("text").value = said;
+      fail(error);
     }
+  } finally {
+    pending = null; busy = false; $("go").disabled = false;
+    grow(); showState(); render();
   }
-  dots.remove(); grow();
-  busy = false; $("go").disabled = false;
-  $("state").textContent = "AI chat";
 };
 
-function openSettings() {
-  $("url").value = cfg.url;
-  $("pass").value = cfg.pass;
-  $("ins").value = cfg.ins;
-  $("remember").checked = !!store.get("pass");
-  $("settings").showModal();
+/* ---------- settings ---------- */
+$("gear").onclick = () => $("settings").showModal();
+$("saveIns").onclick = () => { store.set("ins:" + user.uid, $("ins").value.trim()); $("settings").close(); };
+$("request").onclick = async () => {
+  try {
+    if (profile.credits > 0) return alert("Balance ০ হলে request পাঠানো যাবে।");
+    const ref = doc(db, "webRequests", user.uid);
+    if ((await getDoc(ref)).data()?.status === "pending") return alert("Request আগেই পাঠানো আছে।");
+    await setDoc(ref, { userId: user.uid, email: user.email, status: "pending", requestedAt: serverTimestamp() });
+    alert("Request পাঠানো হয়েছে।");
+  } catch (error) { fail(error); }
+};
+
+/* ---------- admin (enforced by Firestore rules) ---------- */
+async function adminChange(uid, action, change) {
+  await runTransaction(db, async transaction => {
+    const account = (await transaction.get(userRef(uid))).data();
+    const request = doc(db, "webRequests", uid);
+    const waiting = (await transaction.get(request)).data();
+    change(transaction, account, request, waiting);
+    transaction.set(doc(collection(db, "webUsage")), {
+      userId: uid, email: account.email, action: "admin:" + action, createdAt: serverTimestamp()
+    });
+  });
+  await loadAdmin();
 }
-$("gear").onclick = openSettings;
-$("cancel").onclick = () => $("settings").close();
-$("cfg").onsubmit = event => {
-  const url = $("url").value.trim().replace(/\/+$/, "");
-  if (!url.startsWith("https://")) { event.preventDefault(); alert("https:// দিয়ে শুরু হওয়া URL দিন"); return; }
-  cfg.url = url; cfg.pass = $("pass").value; cfg.ins = $("ins").value.trim(); token = "";
-  store.set("url", cfg.url); store.set("ins", cfg.ins);
-  store.set("pass", $("remember").checked ? cfg.pass : "");
+
+function decide(uid, approve) {
+  return adminChange(uid, approve ? "approve" : "reject", (transaction, account, request, waiting) => {
+    if (waiting?.status !== "pending") throw new Error("Pending request নেই।");
+    transaction.update(request, { status: approve ? "approved" : "rejected" });
+    if (approve) transaction.update(userRef(uid), { credits: account.credits + GRANT });
+  });
+}
+
+async function loadAdmin() {
+  const [users, requests, usage, worker, policy] = await Promise.all([
+    getDocs(query(collection(db, "webUsers"), orderBy("createdAt", "desc"), limit(200))),
+    getDocs(query(collection(db, "webRequests"), where("status", "==", "pending"), limit(200))),
+    getDocs(query(collection(db, "webUsage"), orderBy("createdAt", "desc"), limit(50))),
+    getDoc(doc(db, "webSettings", "worker")),
+    getDoc(doc(db, "webSettings", "policy"))
+  ]);
+  $("wurl").value = worker.data()?.url || "";
+  $("wpass").value = worker.data()?.password || "";
+  $("grant").checked = policy.data()?.autoGrantInitialCredits !== false;
+
+  const fill = (id, docs, build) => {
+    $(id).textContent = docs.length ? "" : "কিছু নেই";
+    docs.forEach(snap => { const row = make("div", "item"); build(row, snap.data(), snap.id); $(id).append(row); });
+  };
+  fill("requests", requests.docs, (row, data, uid) => row.append(
+    make("div", "", data.email),
+    button("✓", () => decide(uid, true), false),
+    button("✕", () => decide(uid, false))));
+  fill("users", users.docs, (row, data, uid) => row.append(
+    make("div", "", data.email + " · " + data.credits + (data.enabled ? "" : " · বন্ধ")),
+    button("±", async () => {
+      const amount = Number(prompt("কত যোগ করবেন? কমাতে - দিন", "100"));
+      if (!Number.isInteger(amount) || !amount) return;
+      await adminChange(uid, "adjustCredits", (transaction, account) => {
+        const next = account.credits + amount;
+        if (next < 0 || next > 100000) throw new Error("Balance ০ থেকে ১,০০,০০০ হতে হবে।");
+        transaction.update(userRef(uid), { credits: next });
+      });
+    }),
+    button(data.enabled ? "Disable" : "Enable", () => adminChange(uid, "setEnabled",
+      transaction => transaction.update(userRef(uid), { enabled: !data.enabled })))));
+  fill("usage", usage.docs, (row, data) => row.append(make("div", "",
+    data.email + " · " + (data.action || data.creditsUsed + " credits"))));
+}
+
+$("adminBtn").onclick = () => { $("admin").showModal(); loadAdmin().catch(fail); loadTokens().catch(fail); };
+$("saveWorker").onclick = async () => {
+  const url = $("wurl").value.trim().replace(/\/+$/, "");
+  if (!url.startsWith("https://")) return alert("https:// দিয়ে URL দিন");
+  try {
+    await setDoc(doc(db, "webSettings", "worker"), { url, password: $("wpass").value });
+    token = "";
+    alert("Save হয়েছে।");
+  } catch (error) { fail(error); }
 };
-$("clear").onclick = () => {
-  if (!confirm("পুরো chat মুছবেন?")) return;
-  generation++; history = []; save(); render();
+$("grant").onchange = () => setDoc(doc(db, "webSettings", "policy"),
+  { autoGrantInitialCredits: $("grant").checked }, { merge: true }).catch(fail);
+
+/* ---------- invite tokens (admin) ---------- */
+let unused = [];
+function randomText(size, letters) {
+  return [...crypto.getRandomValues(new Uint32Array(size))].map(n => letters[n % letters.length]).join("");
+}
+const newToken = () => `CSM.[TOKEN-ID:${randomText(8, "0123456789")}]__` +
+  randomText(24, "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789");
+
+async function loadTokens() {
+  const found = await getDocs(query(collection(db, "webTokens"), orderBy("createdAt", "desc"), limit(100)));
+  unused = found.docs.filter(d => !d.data().used).map(d => d.id);
+  $("tokens").textContent = found.docs.length ? "" : "কিছু নেই";
+  found.docs.forEach(d => {
+    const row = make("div", "item");
+    const used = d.data().used;
+    row.append(make("div", "token", (used ? "❌ used  " : "✅ unused  ") + d.id));
+    if (!used) row.append(button("📋", async el => { await navigator.clipboard.writeText(d.id); el.textContent = "✓"; }));
+    row.append(button("🗑️", async () => {
+      if (!confirm("Token মুছবেন?")) return;
+      await deleteDoc(doc(db, "webTokens", d.id));
+      await loadTokens();
+    }));
+    $("tokens").append(row);
+  });
+}
+$("makeTokens").onclick = async () => {
+  $("makeTokens").disabled = true;
+  try {
+    const batch = writeBatch(db);
+    for (let i = 0; i < 10; i++) {
+      batch.set(doc(db, "webTokens", newToken()), { used: false, createdAt: serverTimestamp() });
+    }
+    await batch.commit();
+    await loadTokens();
+  } catch (error) { fail(error); }
+  $("makeTokens").disabled = false;
+};
+$("copyTokens").onclick = async () => {
+  try { await navigator.clipboard.writeText(unused.join("\n")); alert(unused.length + "টা token copy হয়েছে।"); }
+  catch (error) { fail(error); }
 };
 
+/* ---------- UI ---------- */
+const THEMES = [
+  ["#7c5cff", "#ff6ea8"], ["#2563eb", "#22d3ee"], ["#059669", "#84cc16"],
+  ["#ea580c", "#f59e0b"], ["#e11d48", "#a855f7"]
+];
+function setColor(index) {
+  const [from, to] = THEMES[index] || THEMES[0];
+  root.style.setProperty("--grad", `linear-gradient(135deg,${from},${to})`);
+  [...$("swatches").children].forEach((el, i) => el.classList.toggle("on", i === index));
+  store.set("color", String(index));
+}
+THEMES.forEach(([from, to], index) => {
+  const swatch = make("button");
+  swatch.type = "button";
+  swatch.setAttribute("aria-label", "Theme " + (index + 1));
+  swatch.style.background = `linear-gradient(135deg,${from},${to})`;
+  swatch.onclick = () => setColor(index);
+  $("swatches").append(swatch);
+});
+setColor(Number(store.get("color")) || 0);
+
+$("log").onscroll = () => {
+  const log = $("log");
+  $("down").hidden = log.scrollHeight - log.scrollTop - log.clientHeight < 120;
+};
+$("down").onclick = () => $("log").scrollTo({ top: $("log").scrollHeight, behavior: "smooth" });
+document.querySelectorAll("[data-about]").forEach(el => { el.onclick = () => $("about").showModal(); });
+document.querySelectorAll("[data-close]").forEach(el => { el.onclick = () => el.closest("dialog").close(); });
+$("theme").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  store.set("theme", root.dataset.theme);
+};
 function grow() {
   $("text").style.height = "auto";
   $("text").style.height = $("text").scrollHeight + "px";
 }
 $("text").oninput = grow;
-$("text").onkeydown = e => {
-  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && matchMedia("(pointer:fine)").matches) {
-    e.preventDefault(); $("send").requestSubmit();
+$("text").onkeydown = event => {
+  if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); $("send").requestSubmit(); }
+};
+$("text").addEventListener("beforeinput", event => {
+  if (event.inputType === "insertLineBreak" && !matchMedia("(pointer:fine)").matches) {
+    event.preventDefault(); $("send").requestSubmit();
   }
-};
-const root = document.documentElement;
-root.dataset.theme = store.get("theme") || "dark";
-$("theme").onclick = () => {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-  store.set("theme", root.dataset.theme);
-};
-
-render();
-grow();
-if (!cfg.url || !cfg.pass) openSettings();
+});
+$("go").onpointerdown = event => event.preventDefault();
+const view = window.visualViewport;
+function fit() {
+  document.body.style.height = view.height + "px";
+  document.body.style.top = view.offsetTop + "px";
+  $("log").scrollTop = $("log").scrollHeight;
+}
+if (view) { view.addEventListener("resize", fit); view.addEventListener("scroll", fit); fit(); }
 </script>
 </body>
 </html>
