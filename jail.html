@@ -106,8 +106,7 @@
         }
 
         const data = await response.json();
-        // Cloudflare Workers AI result format: { result: { response: "..." }, success: true }
-        return data.result?.response || data.response || "দুঃখিত, কোনো উত্তর পাওয়া যায়নি।";
+return data.result?.response || data.response || "RAW: " + JSON.stringify(data);
       } catch (error) {
         console.error("Error:", error);
         return "সার্ভারের সাথে সংযোগ করতে সমস্যা হচ্ছে। আপনার Worker URL এবং CORS সেটিংস চেক করুন।";
