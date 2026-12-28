@@ -95,6 +95,52 @@ h3{margin:18px 0 4px;font-size:15px}
 #neuronChip{cursor:pointer}
 .meter{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}
 .meter i{display:block;height:100%;background:var(--grad)}
+#modelRow{display:flex;align-items:center;gap:8px;margin:0 16px 6px}
+#modelRow label{margin:0;font-size:12px}
+#model{font:inherit;font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
+#down{bottom:124px!important}
+.m>span{display:block}
+.code{margin:8px 0;border:1px solid var(--line);border-radius:12px;background:#0b0b12;color:#e8e6ff;overflow:hidden}
+.code button{background:rgba(255,255,255,.08);color:inherit;font-size:11px;padding:5px 10px;border-radius:0;width:100%;text-align:right}
+.code pre{margin:0;padding:10px 12px;overflow-x:auto;font:12.5px/1.5 ui-monospace,monospace;white-space:pre}
+.m.assistant:has(.code){max-width:96%;min-width:0}
+/* ---------- pro chat UI ---------- */
+#log{gap:14px;padding:20px 16px}
+.m{font-size:15px;line-height:1.65;animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.user{max-width:84%;border-radius:20px 20px 6px 20px;box-shadow:0 4px 16px rgba(124,92,255,.22)}
+.assistant,.m.assistant:has(.code){align-self:stretch;max-width:100%;min-width:0;background:none;border:0;padding:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;white-space:normal;flex:none}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:6px}
+.orb{width:24px;height:24px;border-radius:8px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
+.body p{margin:0 0 10px;white-space:pre-wrap}.body>:last-child{margin-bottom:0}
+.body h4{font-size:16px;margin:16px 0 8px}
+.body ul,.body ol{padding-left:22px;margin:0 0 10px}.body li{margin:4px 0}.body li::marker{color:#9b6bf2}
+.body p code,.body li code,.body h4 code{font:13px ui-monospace,monospace;background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.foot{display:flex;align-items:center;gap:8px;margin-top:8px}
+.foot .meta{margin:0;text-align:left}
+.act{display:inline-flex;align-items:center;gap:5px;background:none;color:var(--muted);border:0;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:500}
+.act:hover{background:var(--glass);color:var(--ink)}
+.act svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.code{margin:12px 0;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#0d0d14;flex:none}
+.code .head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 14px;background:#181822;font:600 11px ui-monospace,monospace;color:#9d9ab5}
+.code .act{width:auto;background:none;color:#c9c6dd;text-align:left}
+.code .act:hover{background:rgba(255,255,255,.08);color:#fff}
+.code pre{padding:14px}
+.typing{display:flex;align-items:center;gap:10px;padding:0}
+.typing .orb{animation:breathe 1.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(.82) rotate(90deg);box-shadow:0 0 18px #9b6bf2}}
+.shimmer{font-size:14px;font-weight:500;background:linear-gradient(90deg,var(--muted) 35%,var(--ink) 50%,var(--muted) 65%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+form#send{display:block;margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:8px;background:var(--sheet);border-radius:24px;box-shadow:0 8px 30px rgba(0,0,0,.18);transition:border-color .2s}
+form#send:focus-within{border-color:#9b6bf2}
+form#send #text{display:block;width:100%;padding:8px 10px;max-height:160px;outline:0;border:0;background:none;font-size:15px}
+.bar2{display:flex;align-items:center;gap:8px;margin-top:4px}
+#modes{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+#modes button{background:none;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:6px 11px;font-size:12px;white-space:nowrap}
+#modes button.on{color:var(--ink);border-color:#9b6bf2;background:rgba(155,107,242,.18)}
+form#send #go{width:38px;height:38px;display:grid;place-items:center}
+#go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#down{bottom:128px!important}
 </style>
 </head>
 <body>
@@ -128,8 +174,15 @@ h3{margin:18px 0 4px;font-size:15px}
   <div id="log"></div>
   <button type="button" id="down" aria-label="নিচে যান" hidden>↓</button>
   <form id="send">
-    <textarea id="text" rows="1" enterkeyhint="send" placeholder="Message লিখুন…" maxlength="4000" aria-label="Message"></textarea>
-    <button id="go" aria-label="Send">➤</button>
+    <textarea id="text" rows="1" enterkeyhint="send" placeholder="Message লিখুন…" maxlength="12000" aria-label="Message"></textarea>
+    <div class="bar2">
+      <div id="modes" role="group" aria-label="Mode">
+        <button type="button" data-mode="chat">💬 Chat</button>
+        <button type="button" data-mode="coding">💻 Coding</button>
+        <button type="button" data-mode="planning">🗺️ Planning</button>
+      </div>
+      <button id="go" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
   </form>
 </div>
 
@@ -371,15 +424,25 @@ function render() {
   messages.forEach((message, index) => {
     const day = message.at ? dayLabel(message.at) : "";
     if (day && day !== lastDay) { log.append(make("div", "day", day)); lastDay = day; }
-    const bubble = make("div", "m " + message.r, message.t);
-    if (message.at) bubble.append(make("small", "meta",
-      new Date(message.at).toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" })));
+    const bubble = make("div", "m " + message.r);
+    let foot = bubble;
+    if (message.r === "assistant") {
+      const body = make("div", "body");
+      fill(body, message.t);
+      foot = make("div", "foot");
+      foot.append(copyButton(message.t, "Copy"));
+      bubble.append(who(), body, foot);
+    } else bubble.textContent = message.t;
+    if (message.at) foot.append(make("small", "meta",
+      new Date(message.at).toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" }) + (message.m ? " · " + message.m : "")));
     holdMenu(bubble, message, index);
     log.append(bubble);
   });
   if (pending && pending.chatId === chatId) {
     const dots = make("div", "m assistant typing");
-    dots.append(make("i"), make("i"), make("i"));
+    dots.setAttribute("role", "status");
+    dots.append(make("span", "orb", "✦"), make("span", "shimmer",
+      { coding: "Code লিখছি…", planning: "পরিকল্পনা সাজাচ্ছি…" }[chatMode] || "ভাবছি…"));
     log.append(dots);
   }
   log.scrollTop = log.scrollHeight;
@@ -391,6 +454,76 @@ function dayLabel(at) {
   if (date.toDateString() === today.toDateString()) return "আজ";
   if (date.toDateString() === yesterday.toDateString()) return "গতকাল";
   return date.toLocaleDateString("bn-BD", { day: "numeric", month: "short", year: "numeric" });
+}
+
+// Renders replies with DOM nodes only, so text is never treated as HTML.
+const COPY_ICON = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const DONE_ICON = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+
+function copyButton(value, label) {
+  const button = make("button", "act");
+  button.type = "button";
+  const show = (icon, text) => { button.innerHTML = icon; button.append(make("span", "", text)); };
+  show(COPY_ICON, label);
+  button.onpointerdown = event => event.stopPropagation();
+  button.onclick = () => navigator.clipboard.writeText(value).then(() => {
+    show(DONE_ICON, "Copied");
+    setTimeout(() => show(COPY_ICON, label), 1500);
+  }, fail);
+  return button;
+}
+
+function inline(element, text) {
+  text.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*)/).forEach((part, i) => {
+    if (!part) return;
+    if (i % 2 === 0) element.append(part);
+    else element.append(part[0] === "`" ? make("code", "", part.slice(1, -1)) : make("strong", "", part.slice(2, -2)));
+  });
+  return element;
+}
+
+function prose(element, text) {
+  let list = null, para = null;
+  for (const line of text.split("\n")) {
+    const heading = line.match(/^#{1,6}\s+(.*)/);
+    const bullet = line.match(/^\s*[-*•]\s+(.*)/);
+    const number = line.match(/^\s*(\d+)[.)]\s+(.*)/);
+    if (heading) { element.append(inline(make("h4"), heading[1])); list = para = null; }
+    else if (bullet || number) {
+      const tag = bullet ? "UL" : "OL";
+      if (!list || list.tagName !== tag) {
+        list = make(tag.toLowerCase());
+        if (number) list.start = Number(number[1]);
+        element.append(list);
+      }
+      list.append(inline(make("li"), bullet ? bullet[1] : number[2]));
+      para = null;
+    } else if (!line.trim()) { list = para = null; }
+    else {
+      if (para) para.append("\n"); else { para = make("p"); element.append(para); }
+      inline(para, line);
+      list = null;
+    }
+  }
+}
+
+function fill(element, text) {
+  text.split("```").forEach((part, i) => {
+    if (i % 2 === 0) { prose(element, part); return; }
+    const language = part.match(/^([\w+#.-]*)\n/);
+    const code = (language ? part.slice(language[0].length) : part).replace(/\n$/, "");
+    const box = make("div", "code");
+    const head = make("div", "head");
+    head.append(make("span", "", language?.[1] || "code"), copyButton(code, "Copy"));
+    box.append(head, make("pre", "", code));
+    element.append(box);
+  });
+}
+
+function who() {
+  const row = make("div", "who");
+  row.append(make("span", "orb", "✦"), make("span", "", "Mahi AI"));
+  return row;
 }
 
 // Long press on touch screens, right click on PC.
@@ -455,7 +588,7 @@ $("newChat").onclick = () => { chatId = ""; $("chats").close(); render(); };
 async function post(url, body) {
   const response = await fetch(url, {
     method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify(body), signal: AbortSignal.timeout(60000)
+    body: JSON.stringify(body), signal: AbortSignal.timeout(120000)
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data.error) {
@@ -466,14 +599,16 @@ async function post(url, body) {
   return data;
 }
 
+let lastModel = "";
 async function askWorker(said, history, retry = true) {
   const worker = (await getDoc(doc(db, "webSettings", "worker"))).data();
   if (!worker?.url || !worker?.password) throw new Error("Admin এখনও Worker সেট করেননি।");
   if (!token) token = (await post(worker.url, { type: "login", password: worker.password })).sessionToken;
   try {
     const data = await post(worker.url, { type: "cat", source: "web", sessionToken: token, said, history,
-      instructions: $("ins").value.trim() });
+      mode: chatMode, instructions: $("ins").value.trim() });
     if (!data.reply) throw new Error("খালি উত্তর এসেছে");
+    lastModel = data.model || "";
     return data.reply;
   } catch (error) {
     if (error.status === 401 && retry) { token = ""; return askWorker(said, history, false); }
@@ -493,7 +628,7 @@ async function commit(owner, id, said, reply, used, sentAt) {
       userId: owner.uid, email: owner.email, inputChars: length(said), creditsUsed: used,
       status: "success", source: "web", createdAt: serverTimestamp()
     });
-    const messages = [...(saved?.messages || []), { r: "user", t: said, at: sentAt }, { r: "assistant", t: reply, at: Date.now() }].slice(-100);
+    const messages = [...(saved?.messages || []), { r: "user", t: said, at: sentAt }, { r: "assistant", t: reply, at: Date.now(), m: lastModel }].slice(-100);
     transaction.set(chat, { title: saved?.title || said.slice(0, 40), messages, updatedAt: serverTimestamp() });
   });
 }
@@ -706,6 +841,20 @@ $("neuronChip").onclick = () => $("adminBtn").click();
 setInterval(() => { if (!document.hidden) loadNeurons(); }, 30000);
 
 /* ---------- UI ---------- */
+let chatMode = ["chat", "coding", "planning"].includes(store.get("mode")) ? store.get("mode") : "chat";
+function setMode(mode) {
+  chatMode = mode;
+  store.set("mode", mode);
+  for (const button of $("modes").children) {
+    button.classList.toggle("on", button.dataset.mode === mode);
+    button.setAttribute("aria-pressed", button.dataset.mode === mode);
+  }
+}
+for (const button of $("modes").children) {
+  button.onpointerdown = event => event.preventDefault();
+  button.onclick = () => setMode(button.dataset.mode);
+}
+setMode(chatMode);
 const THEMES = [
   ["#7c5cff", "#ff6ea8"], ["#2563eb", "#22d3ee"], ["#059669", "#84cc16"],
   ["#ea580c", "#f59e0b"], ["#e11d48", "#a855f7"]
