@@ -95,55 +95,81 @@ h3{margin:18px 0 4px;font-size:15px}
 #neuronChip{cursor:pointer}
 .meter{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0}
 .meter i{display:block;height:100%;background:var(--grad)}
-#modelRow{display:flex;align-items:center;gap:8px;margin:0 16px 6px}
-#modelRow label{margin:0;font-size:12px}
-#model{font:inherit;font-size:12px;padding:5px 10px;border-radius:20px;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
-#down{bottom:124px!important}
-.m>span{display:block}
-.code{margin:8px 0;border:1px solid var(--line);border-radius:12px;background:#0b0b12;color:#e8e6ff;overflow:hidden}
-.code button{background:rgba(255,255,255,.08);color:inherit;font-size:11px;padding:5px 10px;border-radius:0;width:100%;text-align:right}
-.code pre{margin:0;padding:10px 12px;overflow-x:auto;font:12.5px/1.5 ui-monospace,monospace;white-space:pre}
-.m.assistant:has(.code){max-width:96%;min-width:0}
-/* ---------- pro chat UI ---------- */
-#log{gap:14px;padding:20px 16px}
-.m{font-size:15px;line-height:1.65;animation:rise .25s ease-out}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}}
-.user{max-width:84%;border-radius:20px 20px 6px 20px;box-shadow:0 4px 16px rgba(124,92,255,.22)}
-.assistant,.m.assistant:has(.code){align-self:stretch;max-width:100%;min-width:0;background:none;border:0;padding:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none;white-space:normal;flex:none}
-.who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:6px}
-.orb{width:24px;height:24px;border-radius:8px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:12px;flex:none}
-.body p{margin:0 0 10px;white-space:pre-wrap}.body>:last-child{margin-bottom:0}
-.body h4{font-size:16px;margin:16px 0 8px}
-.body ul,.body ol{padding-left:22px;margin:0 0 10px}.body li{margin:4px 0}.body li::marker{color:#9b6bf2}
-.body p code,.body li code,.body h4 code{font:13px ui-monospace,monospace;background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
-.foot{display:flex;align-items:center;gap:8px;margin-top:8px}
-.foot .meta{margin:0;text-align:left}
-.act{display:inline-flex;align-items:center;gap:5px;background:none;color:var(--muted);border:0;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:500}
-.act:hover{background:var(--glass);color:var(--ink)}
-.act svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.code{margin:12px 0;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:#0d0d14;flex:none}
-.code .head{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 14px;background:#181822;font:600 11px ui-monospace,monospace;color:#9d9ab5}
-.code .act{width:auto;background:none;color:#c9c6dd;text-align:left}
-.code .act:hover{background:rgba(255,255,255,.08);color:#fff}
-.code pre{padding:14px}
-.typing{display:flex;align-items:center;gap:10px;padding:0}
-.typing .orb{animation:breathe 1.4s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(.82) rotate(90deg);box-shadow:0 0 18px #9b6bf2}}
-.shimmer{font-size:14px;font-weight:500;background:linear-gradient(90deg,var(--muted) 35%,var(--ink) 50%,var(--muted) 65%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.6s linear infinite}
-@keyframes shine{to{background-position:-200% 0}}
-form#send{display:block;margin:0 10px calc(10px + env(safe-area-inset-bottom));padding:8px;background:var(--sheet);border-radius:24px;box-shadow:0 8px 30px rgba(0,0,0,.18);transition:border-color .2s}
-form#send:focus-within{border-color:#9b6bf2}
-form#send #text{display:block;width:100%;padding:8px 10px;max-height:160px;outline:0;border:0;background:none;font-size:15px}
-.bar2{display:flex;align-items:center;gap:8px;margin-top:4px}
-#modes{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
-#modes button{background:none;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:6px 11px;font-size:12px;white-space:nowrap}
-#modes button.on{color:var(--ink);border-color:#9b6bf2;background:rgba(155,107,242,.18)}
-form#send #go{width:38px;height:38px;display:grid;place-items:center}
-#go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#down{bottom:128px!important}
+/* ---------- romantic backgrounds & chat style ---------- */
+#scene{position:fixed;inset:-24px;z-index:-1;overflow:hidden;pointer-events:none;filter:blur(var(--blur,0px)) brightness(var(--light,1))}
+:root[data-scene]{--bg:#0d0a16;--glass:rgba(20,12,32,.52);--ink:#fff6fb;--muted:#d9c8dc;--line:rgba(255,255,255,.16);--sheet:#1d1430}
+:root[data-scene] body::before,:root[data-scene] body::after{display:none}
+[data-scene=rose] #scene{background:radial-gradient(circle at 50% 110%,#8d1438,transparent 62%),linear-gradient(#14050f,#35091f)}
+[data-scene=moon] #scene{background:radial-gradient(circle at 78% 17%,#fff8dc 0 34px,rgba(255,244,200,.35) 38px,transparent 110px),linear-gradient(#050a22,#1d2457 70%,#3b2f63)}
+[data-scene=hearts] #scene{background:linear-gradient(160deg,#2a0a2e,#7a1f57 60%,#b23a66)}
+[data-scene=sakura] #scene{background:radial-gradient(circle at 20% 15%,#c76b97,transparent 55%),linear-gradient(#3a1c3d,#8a4a73)}
+[data-scene=rain] #scene{background:radial-gradient(circle at 30% 70%,#39506e,transparent 55%),radial-gradient(circle at 80% 30%,#4a3b63,transparent 50%),#0f1724}
+[data-scene=sunset] #scene{background:radial-gradient(circle at 50% 68%,#ffd27a 0 55px,rgba(255,150,90,.55) 70px,transparent 200px),linear-gradient(#24104a,#8a2f6e 45%,#d9604f 70%,#3a1638)}
+[data-scene=fireflies] #scene{background:radial-gradient(ellipse at 50% 100%,#14391f,transparent 65%),linear-gradient(#030b12,#0a1c1c)}
+#scene i{position:absolute;left:var(--x);width:var(--s);height:var(--s);animation:var(--d) linear var(--w) infinite}
+[data-scene=rose] #scene i,[data-scene=sakura] #scene i{top:-30px;border-radius:80% 0 80% 0;background:#e3325f;animation-name:fall;opacity:.8}
+[data-scene=sakura] #scene i{background:#ffc2da}
+[data-scene=hearts] #scene i{bottom:-40px;width:auto;height:auto;font:normal calc(var(--s) * 1.6) serif;color:#ff8fb8;animation-name:rise-up;opacity:.6}
+[data-scene=hearts] #scene i::before{content:"♥"}
+[data-scene=moon] #scene i{top:var(--y);width:3px;height:3px;border-radius:50%;background:#fff;animation:twinkle var(--t) ease-in-out var(--w) infinite alternate}
+[data-scene=moon] #scene i:first-child{width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);animation:shoot 7s ease-in infinite;top:8%;left:10%;opacity:0}
+[data-scene=rain] #scene i{top:-60px;width:1.5px;height:calc(var(--s) * 2.2);background:linear-gradient(transparent,rgba(190,215,255,.7));animation-name:drop;animation-duration:calc(var(--t) / 3)}
+[data-scene=fireflies] #scene i{top:var(--y);width:5px;height:5px;border-radius:50%;background:#eaff8f;box-shadow:0 0 12px 4px rgba(220,255,120,.7);animation:wander var(--t) ease-in-out var(--w) infinite alternate}
+[data-scene=sunset] #scene i{display:none}
+@keyframes fall{to{transform:translate(70px,110vh) rotate(420deg)}}
+@keyframes rise-up{to{transform:translate(-40px,-112vh) rotate(25deg)}}
+@keyframes twinkle{from{opacity:.15}to{opacity:1}}
+@keyframes shoot{0%,70%{transform:none;opacity:0}75%{opacity:1}90%,100%{transform:translate(230px,130px) rotate(30deg);opacity:0}}
+@keyframes drop{to{transform:translateY(115vh)}}
+@keyframes wander{from{transform:none;opacity:.15}to{transform:translate(40px,-60px);opacity:1}}
+@media(prefers-reduced-motion:reduce){#scene i{display:none}}
+
+.m{font-size:var(--fs,16px)}
+.user{animation:from-right .3s ease-out}.assistant{animation:from-left .3s ease-out}
+@keyframes from-right{from{opacity:0;transform:translateX(26px)}}
+@keyframes from-left{from{opacity:0;transform:translateX(-26px)}}
+[data-bubble=gradient] .assistant{background:linear-gradient(135deg,rgba(124,92,255,.42),rgba(255,110,168,.3));border-color:transparent;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+[data-bubble=minimal] .user{background:var(--glass);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+[data-bubble=minimal] .assistant{background:none;border-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding-left:4px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+[data-theme=light]:not([data-scene]) [data-bubble=minimal] .assistant{text-shadow:none}
+input[type=range]{padding:0;border:0;background:none;accent-color:#c056e8}
+select{font:inherit;width:100%;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
+
+/* ===== Premium transparent glass bubbles ===== */
+:root:not([data-bubble]) .m{
+  isolation:isolate;
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.38),
+    inset 0 -1px 0 rgba(255,255,255,.06),
+    0 10px 30px rgba(0,0,0,.22);
+}
+:root:not([data-bubble]) .assistant{
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));
+}
+:root:not([data-bubble]) .user{
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05));
+  color:#fff;
+}
+/* user bubble: theme color er halka transparent tint */
+:root:not([data-bubble]) .user::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  border-radius:inherit;background:var(--grad);opacity:.5;
+}
+/* light theme */
+:root[data-theme=light]:not([data-scene]):not([data-bubble]) .m{
+  border-color:rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px rgba(80,50,160,.14);
+}
+:root[data-theme=light]:not([data-scene]):not([data-bubble]) .assistant{
+  background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.35));
+}
 </style>
 </head>
 <body>
+<div id="scene" aria-hidden="true"></div>
 <section id="login">
   <div class="av">✦</div>
   <h2>Mahi AI</h2>
@@ -174,15 +200,8 @@ form#send #go{width:38px;height:38px;display:grid;place-items:center}
   <div id="log"></div>
   <button type="button" id="down" aria-label="নিচে যান" hidden>↓</button>
   <form id="send">
-    <textarea id="text" rows="1" enterkeyhint="send" placeholder="Message লিখুন…" maxlength="12000" aria-label="Message"></textarea>
-    <div class="bar2">
-      <div id="modes" role="group" aria-label="Mode">
-        <button type="button" data-mode="chat">💬 Chat</button>
-        <button type="button" data-mode="coding">💻 Coding</button>
-        <button type="button" data-mode="planning">🗺️ Planning</button>
-      </div>
-      <button id="go" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-    </div>
+    <textarea id="text" rows="1" enterkeyhint="send" placeholder="Message লিখুন…" maxlength="4000" aria-label="Message"></textarea>
+    <button id="go" aria-label="Send">➤</button>
   </form>
 </div>
 
@@ -198,6 +217,31 @@ form#send #go{width:38px;height:38px;display:grid;place-items:center}
   <p><small id="who"></small></p>
   <label>Color theme</label>
   <div class="swatches" id="swatches"></div>
+  <label for="bg">Romantic background</label>
+  <select id="bg">
+    <option value="">সাধারণ</option>
+    <option value="rose">🌹 Rose Night</option>
+    <option value="moon">🌙 Moonlight</option>
+    <option value="hearts">💗 Floating Hearts</option>
+    <option value="sakura">🌸 Sakura</option>
+    <option value="rain">🌧️ Rainy Window</option>
+    <option value="sunset">🌇 Sunset</option>
+    <option value="fireflies">✨ Fireflies</option>
+  </select>
+  <label for="blur">Background ঝাপসা</label>
+  <input type="range" id="blur" min="0" max="12" step="1">
+  <label for="light">Background উজ্জ্বলতা</label>
+  <input type="range" id="light" min="40" max="140" step="5">
+  <label for="bubble">Bubble style</label>
+  <select id="bubble">
+    <option value="">Glass</option>
+    <option value="gradient">Gradient</option>
+    <option value="minimal">Minimal</option>
+  </select>
+  <label for="fs">লেখার আকার</label>
+  <input type="range" id="fs" min="13" max="21" step="1">
+  <label class="check"><input type="checkbox" id="sound"> Message-এর হালকা sound</label>
+  <label class="check"><input type="checkbox" id="typew"> Reply typing-এর মতো আসবে</label>
   <label for="ins">Custom instructions</label>
   <textarea id="ins" rows="5" maxlength="1000" placeholder="যেমন: সহজ বাংলায় বন্ধুর মতো কথা বলো"></textarea>
   <div class="row"><button id="saveIns">Save</button></div>
@@ -229,10 +273,12 @@ form#send #go{width:38px;height:38px;display:grid;place-items:center}
 <dialog id="admin">
   <b>Admin panel</b>
   <h3>AI Worker</h3>
-  <input id="wurl" type="url" placeholder="https://xxx.workers.dev">
+  <label for="wurl">Worker URL (প্রতি লাইনে একটা, উপরেরটা আগে)</label>
+  <textarea id="wurl" rows="4" placeholder="https://one.workers.dev&#10;https://two.workers.dev" autocapitalize="off" spellcheck="false"></textarea>
   <label for="wpass">Access password</label>
   <input id="wpass" type="password">
-  <div class="row"><button id="saveWorker">Worker save</button></div>
+  <div class="row"><button type="button" class="ghost" id="checkWorkers">✓ Check</button><button id="saveWorker">Worker save</button></div>
+  <div id="workerStatus"></div>
   <label class="check"><input type="checkbox" id="grant"> নতুন user-কে ১০০ credit দাও</label>
   <h3>⚡ Neurons (আজ)</h3>
   <div id="neuronBox">লোড হচ্ছে…</div>
@@ -272,7 +318,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-let user = null, profile = null, chats = [], chatId = "", pending = null, busy = false, token = "", stops = [];
+let user = null, profile = null, chats = [], chatId = "", pending = null, busy = false, tokens = {}, stops = [];
 
 const userRef = uid => doc(db, "webUsers", uid);
 const chatRef = id => doc(db, "webUsers", user.uid, "chats", id);
@@ -328,7 +374,7 @@ async function redeem(code) {
 
 onAuthStateChanged(auth, async current => {
   stops.forEach(stop => stop());
-  stops = []; user = current; profile = null; chats = []; chatId = ""; pending = null; token = "";
+  stops = []; user = current; profile = null; chats = []; chatId = ""; pending = null; tokens = {};
   document.querySelectorAll("dialog[open]").forEach(d => d.close());
   $("log").textContent = ""; $("text").value = "";
   $("login").hidden = false;
@@ -425,24 +471,17 @@ function render() {
     const day = message.at ? dayLabel(message.at) : "";
     if (day && day !== lastDay) { log.append(make("div", "day", day)); lastDay = day; }
     const bubble = make("div", "m " + message.r);
-    let foot = bubble;
-    if (message.r === "assistant") {
-      const body = make("div", "body");
-      fill(body, message.t);
-      foot = make("div", "foot");
-      foot.append(copyButton(message.t, "Copy"));
-      bubble.append(who(), body, foot);
-    } else bubble.textContent = message.t;
-    if (message.at) foot.append(make("small", "meta",
-      new Date(message.at).toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" }) + (message.m ? " · " + message.m : "")));
+    const words = make("span", "", message.t);
+    bubble.append(words);
+    if (message.r === "assistant" && index === messages.length - 1 && message.t === typeText) typeInto(words);
+    if (message.at) bubble.append(make("small", "meta",
+      new Date(message.at).toLocaleTimeString("bn-BD", { hour: "numeric", minute: "2-digit" })));
     holdMenu(bubble, message, index);
     log.append(bubble);
   });
   if (pending && pending.chatId === chatId) {
     const dots = make("div", "m assistant typing");
-    dots.setAttribute("role", "status");
-    dots.append(make("span", "orb", "✦"), make("span", "shimmer",
-      { coding: "Code লিখছি…", planning: "পরিকল্পনা সাজাচ্ছি…" }[chatMode] || "ভাবছি…"));
+    dots.append(make("i"), make("i"), make("i"));
     log.append(dots);
   }
   log.scrollTop = log.scrollHeight;
@@ -456,74 +495,40 @@ function dayLabel(at) {
   return date.toLocaleDateString("bn-BD", { day: "numeric", month: "short", year: "numeric" });
 }
 
-// Renders replies with DOM nodes only, so text is never treated as HTML.
-const COPY_ICON = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
-const DONE_ICON = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
-
-function copyButton(value, label) {
-  const button = make("button", "act");
-  button.type = "button";
-  const show = (icon, text) => { button.innerHTML = icon; button.append(make("span", "", text)); };
-  show(COPY_ICON, label);
-  button.onpointerdown = event => event.stopPropagation();
-  button.onclick = () => navigator.clipboard.writeText(value).then(() => {
-    show(DONE_ICON, "Copied");
-    setTimeout(() => show(COPY_ICON, label), 1500);
-  }, fail);
-  return button;
+/* typewriter: progress follows the clock, so a re-render continues where it was */
+let typeText = null, typeStart = 0, typeTimer = 0;
+function typeInto(element) {
+  clearInterval(typeTimer);
+  const letters = [...new Intl.Segmenter().segment(typeText)].map(part => part.segment);
+  const total = Math.min(5000, letters.length * 25);
+  if (!typeStart) typeStart = Date.now();
+  const step = () => {
+    const done = (Date.now() - typeStart) / total;
+    const log = $("log");
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < 60;
+    element.textContent = done >= 1 ? typeText : letters.slice(0, Math.floor(letters.length * done)).join("");
+    if (atBottom) log.scrollTop = log.scrollHeight;
+    if (done >= 1) { clearInterval(typeTimer); typeText = null; }
+  };
+  step();
+  typeTimer = setInterval(step, 30);
 }
 
-function inline(element, text) {
-  text.split(/(`[^`\n]+`|\*\*[^*\n]+\*\*)/).forEach((part, i) => {
-    if (!part) return;
-    if (i % 2 === 0) element.append(part);
-    else element.append(part[0] === "`" ? make("code", "", part.slice(1, -1)) : make("strong", "", part.slice(2, -2)));
-  });
-  return element;
-}
-
-function prose(element, text) {
-  let list = null, para = null;
-  for (const line of text.split("\n")) {
-    const heading = line.match(/^#{1,6}\s+(.*)/);
-    const bullet = line.match(/^\s*[-*•]\s+(.*)/);
-    const number = line.match(/^\s*(\d+)[.)]\s+(.*)/);
-    if (heading) { element.append(inline(make("h4"), heading[1])); list = para = null; }
-    else if (bullet || number) {
-      const tag = bullet ? "UL" : "OL";
-      if (!list || list.tagName !== tag) {
-        list = make(tag.toLowerCase());
-        if (number) list.start = Number(number[1]);
-        element.append(list);
-      }
-      list.append(inline(make("li"), bullet ? bullet[1] : number[2]));
-      para = null;
-    } else if (!line.trim()) { list = para = null; }
-    else {
-      if (para) para.append("\n"); else { para = make("p"); element.append(para); }
-      inline(para, line);
-      list = null;
-    }
-  }
-}
-
-function fill(element, text) {
-  text.split("```").forEach((part, i) => {
-    if (i % 2 === 0) { prose(element, part); return; }
-    const language = part.match(/^([\w+#.-]*)\n/);
-    const code = (language ? part.slice(language[0].length) : part).replace(/\n$/, "");
-    const box = make("div", "code");
-    const head = make("div", "head");
-    head.append(make("span", "", language?.[1] || "code"), copyButton(code, "Copy"));
-    box.append(head, make("pre", "", code));
-    element.append(box);
-  });
-}
-
-function who() {
-  const row = make("div", "who");
-  row.append(make("span", "orb", "✦"), make("span", "", "Mahi AI"));
-  return row;
+/* soft two-note sounds made in the browser, no files needed */
+let audio = null;
+function beep(high) {
+  if (!$("sound").checked) return;
+  try {
+    audio ||= new AudioContext();
+    audio.resume();
+    const tone = audio.createOscillator(), volume = audio.createGain(), now = audio.currentTime;
+    tone.frequency.setValueAtTime(high ? 660 : 440, now);
+    tone.frequency.exponentialRampToValueAtTime(high ? 880 : 520, now + .12);
+    volume.gain.setValueAtTime(.06, now);
+    volume.gain.exponentialRampToValueAtTime(.001, now + .2);
+    tone.connect(volume).connect(audio.destination);
+    tone.start(now); tone.stop(now + .2);
+  } catch (e) {}
 }
 
 // Long press on touch screens, right click on PC.
@@ -588,7 +593,7 @@ $("newChat").onclick = () => { chatId = ""; $("chats").close(); render(); };
 async function post(url, body) {
   const response = await fetch(url, {
     method: "POST", headers: { "content-type": "application/json" },
-    body: JSON.stringify(body), signal: AbortSignal.timeout(120000)
+    body: JSON.stringify(body), signal: AbortSignal.timeout(60000)
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || data.error) {
@@ -599,21 +604,46 @@ async function post(url, body) {
   return data;
 }
 
-let lastModel = "";
-async function askWorker(said, history, retry = true) {
-  const worker = (await getDoc(doc(db, "webSettings", "worker"))).data();
-  if (!worker?.url || !worker?.password) throw new Error("Admin এখনও Worker সেট করেননি।");
-  if (!token) token = (await post(worker.url, { type: "login", password: worker.password })).sessionToken;
+// All Workers share one password. A failed Worker goes to the back of the line for 5 minutes.
+const failedAt = {};
+const workerList = data => (Array.isArray(data?.urls) && data.urls.length ? data.urls : [data?.url]).filter(Boolean);
+
+async function callWorker(url, password, body, retry = true) {
+  if (!tokens[url]) tokens[url] = (await post(url, { type: "login", password })).sessionToken;
   try {
-    const data = await post(worker.url, { type: "cat", source: "web", sessionToken: token, said, history,
-      mode: chatMode, instructions: $("ins").value.trim() });
-    if (!data.reply) throw new Error("খালি উত্তর এসেছে");
-    lastModel = data.model || "";
-    return data.reply;
+    return await post(url, { ...body, sessionToken: tokens[url] });
   } catch (error) {
-    if (error.status === 401 && retry) { token = ""; return askWorker(said, history, false); }
+    if (error.status === 401 && retry) { delete tokens[url]; return callWorker(url, password, body, false); }
     throw error;
   }
+}
+
+async function anyWorker(body, check) {
+  const saved = (await getDoc(doc(db, "webSettings", "worker"))).data();
+  const urls = workerList(saved);
+  if (!urls.length || !saved.password) throw new Error("Admin এখনও Worker সেট করেননি।");
+  const resting = url => Date.now() - (failedAt[url] || 0) < 300000 ? 1 : 0;
+  let lastError;
+  for (const url of [...urls].sort((a, b) => resting(a) - resting(b))) {
+    try {
+      const data = await callWorker(url, saved.password, body);
+      check(data);
+      if (body.type === "cat") delete failedAt[url];
+      return data;
+    } catch (error) {
+      if (body.type === "cat") failedAt[url] = Date.now();
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
+async function askWorker(said, history) {
+  const data = await anyWorker({ type: "cat", source: "web", said, history,
+    instructions: $("ins").value.trim() },
+    reply => { if (!reply.reply) throw new Error("খালি উত্তর এসেছে"); });
+
+  return data.reply;
 }
 
 // Credits, usage record and chat messages are written together.
@@ -628,7 +658,7 @@ async function commit(owner, id, said, reply, used, sentAt) {
       userId: owner.uid, email: owner.email, inputChars: length(said), creditsUsed: used,
       status: "success", source: "web", createdAt: serverTimestamp()
     });
-    const messages = [...(saved?.messages || []), { r: "user", t: said, at: sentAt }, { r: "assistant", t: reply, at: Date.now(), m: lastModel }].slice(-100);
+    const messages = [...(saved?.messages || []), { r: "user", t: said, at: sentAt }, { r: "assistant", t: reply, at: Date.now() }].slice(-100);
     transaction.set(chat, { title: saved?.title || said.slice(0, 40), messages, updatedAt: serverTimestamp() });
   });
 }
@@ -649,6 +679,7 @@ $("send").onsubmit = async event => {
   chatId = id;
   const sentAt = Date.now();
   pending = { chatId: id, said, at: sentAt };
+  typeText = null; beep(false);
   busy = true; $("go").disabled = true; $("text").value = ""; grow(); showState(); render();
   try {
     let reply = await askWorker(said, history);
@@ -656,6 +687,8 @@ $("send").onsubmit = async event => {
     reply = [...reply].slice(0, affordable).join("");
     const used = Math.ceil((inputChars + length(reply)) / 4);
     pending = null;
+    if ($("typew").checked && !matchMedia("(prefers-reduced-motion:reduce)").matches) { typeText = reply; typeStart = 0; }
+    beep(true);
     await commit(owner, id, said, reply, used, sentAt);
     loadNeurons();
   } catch (error) {
@@ -713,7 +746,8 @@ async function loadAdmin() {
     getDoc(doc(db, "webSettings", "worker")),
     getDoc(doc(db, "webSettings", "policy"))
   ]);
-  $("wurl").value = worker.data()?.url || "";
+  $("wurl").value = workerList(worker.data()).join("\n");
+  $("workerStatus").textContent = "";
   $("wpass").value = worker.data()?.password || "";
   $("grant").checked = policy.data()?.autoGrantInitialCredits !== false;
 
@@ -743,14 +777,31 @@ async function loadAdmin() {
 }
 
 $("adminBtn").onclick = () => { $("admin").showModal(); loadAdmin().catch(fail); loadTokens().catch(fail); loadNeurons(); };
+const typedWorkers = () => [...new Set($("wurl").value.split(/[\s,]+/)
+  .map(url => url.replace(/\/+$/, "")).filter(Boolean))];
+
 $("saveWorker").onclick = async () => {
-  const url = $("wurl").value.trim().replace(/\/+$/, "");
-  if (!url.startsWith("https://")) return alert("https:// দিয়ে URL দিন");
+  const urls = typedWorkers();
+  if (!urls.length || !urls.every(url => url.startsWith("https://"))) return alert("প্রতি লাইনে https:// দিয়ে URL দিন");
   try {
-    await setDoc(doc(db, "webSettings", "worker"), { url, password: $("wpass").value });
-    token = "";
-    alert("Save হয়েছে।");
+    await setDoc(doc(db, "webSettings", "worker"), { url: urls[0], urls, password: $("wpass").value });
+    tokens = {};
+    alert(urls.length + "টা Worker save হয়েছে।");
   } catch (error) { fail(error); }
+};
+$("checkWorkers").onclick = async () => {
+  const box = $("workerStatus");
+  box.textContent = "";
+  for (const url of typedWorkers()) {
+    const row = make("div", "token", "⏳ " + url);
+    box.append(row);
+    try {
+      await post(url, { type: "login", password: $("wpass").value });
+      row.textContent = "✅ " + url;
+    } catch (error) {
+      row.textContent = "❌ " + url + " — " + error.message;
+    }
+  }
 };
 $("grant").onchange = () => setDoc(doc(db, "webSettings", "policy"),
   { autoGrantInitialCredits: $("grant").checked }, { merge: true }).catch(fail);
@@ -798,17 +849,8 @@ $("copyTokens").onclick = async () => {
 };
 
 /* ---------- live neurons (admin) ---------- */
-async function fetchNeurons(retry = true) {
-  const worker = (await getDoc(doc(db, "webSettings", "worker"))).data();
-  if (!worker?.url || !worker?.password) throw new Error("আগে Worker save করুন।");
-  if (!token) token = (await post(worker.url, { type: "login", password: worker.password })).sessionToken;
-  try {
-    return await post(worker.url, { type: "usage", sessionToken: token });
-  } catch (error) {
-    if (error.status === 401 && retry) { token = ""; return fetchNeurons(false); }
-    throw error;
-  }
-}
+const fetchNeurons = () => anyWorker({ type: "usage" },
+  data => { if (typeof data.neurons !== "number") throw new Error("Usage পাওয়া যায়নি"); });
 let loadingNeurons = false;
 async function loadNeurons() {
   if (!user || !isAdmin() || $("app").hidden || loadingNeurons) return;
@@ -841,20 +883,6 @@ $("neuronChip").onclick = () => $("adminBtn").click();
 setInterval(() => { if (!document.hidden) loadNeurons(); }, 30000);
 
 /* ---------- UI ---------- */
-let chatMode = ["chat", "coding", "planning"].includes(store.get("mode")) ? store.get("mode") : "chat";
-function setMode(mode) {
-  chatMode = mode;
-  store.set("mode", mode);
-  for (const button of $("modes").children) {
-    button.classList.toggle("on", button.dataset.mode === mode);
-    button.setAttribute("aria-pressed", button.dataset.mode === mode);
-  }
-}
-for (const button of $("modes").children) {
-  button.onpointerdown = event => event.preventDefault();
-  button.onclick = () => setMode(button.dataset.mode);
-}
-setMode(chatMode);
 const THEMES = [
   ["#7c5cff", "#ff6ea8"], ["#2563eb", "#22d3ee"], ["#059669", "#84cc16"],
   ["#ea580c", "#f59e0b"], ["#e11d48", "#a855f7"]
@@ -874,6 +902,33 @@ THEMES.forEach(([from, to], index) => {
   $("swatches").append(swatch);
 });
 setColor(Number(store.get("color")) || 0);
+
+/* ---------- look settings (saved on this device) ---------- */
+for (let i = 0; i < 26; i++) {
+  const bit = make("i");
+  const style = { x: Math.random() * 100 + "%", y: Math.random() * 100 + "%", s: 9 + Math.random() * 11 + "px",
+    t: 4 + Math.random() * 6 + "s", d: 7 + Math.random() * 8 + "s", w: -Math.random() * 12 + "s" };
+  for (const [name, value] of Object.entries(style)) bit.style.setProperty("--" + name, value);
+  $("scene").append(bit);
+}
+function look(id, fallback, apply) {
+  const control = $(id);
+  const key = control.type === "checkbox" ? "checked" : "value";
+  const saved = store.get("look:" + id);
+  if (key === "checked") control.checked = saved ? saved === "1" : fallback;
+  else control.value = saved || fallback;
+  const run = () => apply?.(control[key]);
+  control.oninput = () => { store.set("look:" + id, key === "checked" ? (control.checked ? "1" : "0") : control.value); run(); };
+  run();
+}
+const attribute = name => value => value ? root.setAttribute(name, value) : root.removeAttribute(name);
+look("bg", "", attribute("data-scene"));
+look("blur", "0", value => root.style.setProperty("--blur", value + "px"));
+look("light", "100", value => root.style.setProperty("--light", value / 100));
+look("bubble", "", attribute("data-bubble"));
+look("fs", "16", value => root.style.setProperty("--fs", value + "px"));
+look("sound", true);
+look("typew", true);
 
 $("log").onscroll = () => {
   const log = $("log");
